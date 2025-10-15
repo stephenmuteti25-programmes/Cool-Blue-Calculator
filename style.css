@@ -1,0 +1,51 @@
+:root{
+  --bg:#eaf4ff;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --blue-600:#0b5ed7;
+  --blue-400:#3b82f6;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 8px 30px rgba(11,78,215,0.08);
+  --glass-dark: rgba(15,23,42,0.6);
+}
+
+/* Dark theme -- toggled by .dark on body */
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;background:linear-gradient(180deg,var(--bg),#f7fbff);color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
+.dark body, .dark :root{}
+
+.app{width:920px;max-width:95%;display:flex;flex-direction:column;gap:18px;align-items:center}
+.app-header{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg, rgba(11,94,215,0.12), rgba(59,130,246,0.06));box-shadow:var(--shadow)}
+.brand{font-weight:700;color:var(--blue-600);font-size:1.1rem}
+.controls button{background:transparent;border:0;font-size:1.1rem;cursor:pointer}
+
+.calculator-card{width:100%;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.display-panel{background:linear-gradient(180deg,#ffffff, #f0f7ff);padding:18px;border-radius:12px;box-shadow:var(--shadow);min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.expr{font-size:20px;color:var(--muted);min-height:28px;word-break:break-all}
+.result{font-size:32px;font-weight:700;color:var(--blue-600)}
+
+.keyboard-panel{background:linear-gradient(180deg,#ffffff,#f8fbff);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.key{padding:14px;border-radius:10px;border:0;background:linear-gradient(180deg,#f6fbff,#e8f4ff);font-size:18px;cursor:pointer;box-shadow:inset 0 -2px 0 rgba(11,78,215,0.06)}
+.key:active{transform:translateY(1px)}
+.key.op{color:var(--blue-600);font-weight:700}
+.key.wide{grid-column:span 2}
+.key.equals{background:linear-gradient(180deg,var(--blue-600),var(--blue-400));color:white;box-shadow:0 6px 20px rgba(11,78,215,0.18)}
+
+.history-panel{background:linear-gradient(180deg,#ffffff,#fbfeff);padding:14px;border-radius:12px;box-shadow:var(--shadow);height:320px;overflow:auto}
+.history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.history-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.history-item{padding:8px;border-radius:8px;background:linear-gradient(180deg,#f6fbff,#eef6ff);border:1px solid rgba(11,78,215,0.06);display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.history-item .left{color:#0f172a}
+.history-item .right{color:var(--muted);font-size:13px}
+
+.app-footer{width:100%;text-align:center;color:var(--muted);font-size:13px}
+
+/* Dark mode styles */
+:root {}
+body.dark{background:linear-gradient(180deg,#071022,#071328);color:#e6eef9}
+body.dark .app-header{background:linear-gradient(90deg, rgba(11,94,215,0.12), rgba(59,130,246,0.04));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+body.dark .display-panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+body.dark .keyboard-panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+body.dark .key{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#dbeafe;box-shadow:inset 0 -2px 0 rgba(255,255,255,0.02)}
+body.dark .key.equals{background:linear-gradient(180deg,#0b5ed7,#3b82f6);box-shadow:0 6px 20px rgba(11,78,215,0.25)}
+body.dark .history-panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
